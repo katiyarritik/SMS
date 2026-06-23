@@ -1,19 +1,5 @@
 services:
 
-  mysql:
-    image: mysql:8
-
-    container_name: student_mysql
-
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: studentdb
-
-    ports:
-      - "3306:3306"
-
-    volumes:
-      - mysql_data:/var/lib/mysql
 
   backend:
     build: ./backend
@@ -43,5 +29,22 @@ services:
     depends_on:
       - backend
 
+  mysql:
+      image: mysql:8
+
+      container_name: student_mysql
+
+      environment:
+        MYSQL_ROOT_PASSWORD: root
+        MYSQL_DATABASE: studentdb
+
+      ports:
+        - "3306:3306"
+
+      volumes:
+        - mysql_data:/var/lib/mysql
+
 volumes:
   mysql_data:
+
+

@@ -1,19 +1,24 @@
 const mysql = require("mysql2");
 
-const connection = mysql.createConnection({
- host: process.env.DB_HOST || "localhost",
-  user:process.env.DB_USER || "root",
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || "mysql",
+  user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "root",
-  database:process.env.DB_DATABASE || "studentdb"
+  database: process.env.DB_NAME || "studentdb",
+
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
 });
 
-connection.connect((err) => {
+pool.getConnection((err, connection) => {
   if (err) {
     console.error("Database connection failed:", err);
     return;
   }
 
   console.log("MySQL Connected");
+  connection.release();
 });
 
-module.exports = connection;
+module.exports = pool;
