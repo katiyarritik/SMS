@@ -96,4 +96,4 @@ POST /api/results
 ## Author
 
 Ritik Katiyar
-MCA, JECRC University
+
